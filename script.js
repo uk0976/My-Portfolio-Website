@@ -55,7 +55,7 @@ function initSitePreloader() {
    THEME TOGGLE — OBSIDIAN DARK / PURE LIGHT MODE
    ============================================================ */
 function initThemeToggle() {
-  const currentTheme = localStorage.getItem('uk-portfolio-theme') || 'dark';
+  const currentTheme = localStorage.getItem('uk-portfolio-theme') === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', currentTheme);
   updateThemeIcon(currentTheme);
 
@@ -72,7 +72,7 @@ function initThemeToggle() {
 
   // Sync theme & logo when returning via browser Back/Forward cache (bfcache)
   window.addEventListener('pageshow', () => {
-    const savedTheme = localStorage.getItem('uk-portfolio-theme') || 'dark';
+    const savedTheme = localStorage.getItem('uk-portfolio-theme') === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
     updateThemeIcon(savedTheme);
   });
