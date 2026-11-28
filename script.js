@@ -29,6 +29,13 @@ function initSitePreloader() {
   const preloader = document.getElementById('site-preloader');
   if (!preloader) return;
 
+  if (sessionStorage.getItem('uk-preloader-shown')) {
+    preloader.style.display = 'none';
+    return;
+  }
+
+  sessionStorage.setItem('uk-preloader-shown', '1');
+
   const hidePreloader = () => {
     if (preloader.classList.contains('fade-out')) return;
     preloader.classList.add('fade-out');
@@ -65,7 +72,7 @@ function initThemeToggle() {
 }
 
 function updateThemeIcon(theme) {
-  const logoImgs = document.querySelectorAll('.nav-logo-img');
+  const logoImgs = document.querySelectorAll('.nav-logo-img, .footer-logo-img');
   logoImgs.forEach(img => {
     img.src = theme === 'light' ? 'assets/logo-cropped-light.png' : 'assets/logo-cropped.png';
   });

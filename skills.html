@@ -32,28 +32,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    (function() {
+      var t = localStorage.getItem('uk-portfolio-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      if (sessionStorage.getItem('uk-preloader-shown')) {
+        document.documentElement.classList.add('preloader-skip');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
-
-<!-- CINEMATIC SITE INTRO PRELOADER -->
-<div id="site-preloader" class="site-preloader" aria-hidden="true">
-  <div class="preloader-bg-glow"></div>
-  <div class="preloader-content">
-    <div class="preloader-logo-frame">
-      <div class="preloader-ring"></div>
-      <div class="preloader-ring ring-outer"></div>
-      <img src="assets/logo-cropped.png" alt="Umer Khan Monogram Logo" class="preloader-logo-img" />
-    </div>
-    <div class="preloader-text-group">
-      <div class="preloader-name">UMER KHAN</div>
-      <div class="preloader-tagline">AI &amp; DATA SCIENCE ENGINEER</div>
-      <div class="preloader-bar">
-        <div class="preloader-bar-fill"></div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <canvas id="cosmic-canvas"></canvas>
 
@@ -380,9 +370,7 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-logo-wrap">
-      <div class="footer-logo">
-        <span>&lt;</span>UK<span class="text-crimson">/&gt;</span>
-      </div>
+      <a href="index.html" class="footer-logo"><img src="assets/logo-cropped.png" alt="Umer Khan Logo" class="footer-logo-img" /></a>
       <p class="footer-tagline" style="font-size: 0.8rem; letter-spacing: 0.05em; color: var(--cyan); margin-top: 0.5rem; font-weight: 700; text-transform: uppercase;">
         BUILDING SOLUTIONS. IMPACTING LIVES.
       </p>
