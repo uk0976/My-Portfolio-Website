@@ -3294,6 +3294,7 @@ img, svg {
 
 [data-theme="light"] .nav-logo-img,
 [data-theme="light"] .footer-logo-img {
+  content: url("assets/logo-cropped-light.png");
   filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12));
 }
 
