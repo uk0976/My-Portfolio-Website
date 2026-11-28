@@ -69,6 +69,13 @@ function initThemeToggle() {
       updateThemeIcon(newTheme);
     });
   });
+
+  // Sync theme & logo when returning via browser Back/Forward cache (bfcache)
+  window.addEventListener('pageshow', () => {
+    const savedTheme = localStorage.getItem('uk-portfolio-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+  });
 }
 
 function updateThemeIcon(theme) {
