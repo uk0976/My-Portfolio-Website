@@ -3277,6 +3277,14 @@ img, svg {
   box-shadow: 0 2px 10px rgba(198, 40, 40, 0.15);
 }
 
+[data-theme="light"] .nav-logo-img {
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12));
+}
+
+[data-theme="light"] .nav-logo:hover .nav-logo-img {
+  filter: drop-shadow(0 4px 12px rgba(198, 40, 40, 0.35));
+}
+
 [data-theme="light"] .btn-outline {
   border-color: var(--border-light);
   color: #0F172A !important;

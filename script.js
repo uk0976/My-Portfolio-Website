@@ -65,6 +65,11 @@ function initThemeToggle() {
 }
 
 function updateThemeIcon(theme) {
+  const logoImgs = document.querySelectorAll('.nav-logo-img');
+  logoImgs.forEach(img => {
+    img.src = theme === 'light' ? 'assets/logo-cropped-light.png' : 'assets/logo-cropped.png';
+  });
+
   const toggleBtns = document.querySelectorAll('.theme-toggle-btn');
   toggleBtns.forEach(btn => {
     if (theme === 'light') {
