@@ -724,9 +724,9 @@ function initProjectModal() {
         </ul>
       </div>
 
-      <div style="margin-bottom: 1.75rem; padding: 1.15rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px; border: 1px solid var(--border);">
-        <h4 style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft-grey); margin-bottom: 0.35rem; font-family: var(--font-mono);">System Architecture</h4>
-        <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin: 0;">${data.architecture}</p>
+      <div class="modal-arch-box">
+        <h4 class="modal-arch-title">System Architecture</h4>
+        <p class="modal-arch-text">${data.architecture}</p>
       </div>
 
       <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
