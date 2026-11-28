@@ -100,7 +100,15 @@ function initMobileMenu() {
     document.body.style.overflow = '';
   };
 
-  hamburger.addEventListener('click', openMenu);
+  const toggleMenu = () => {
+    if (mobileOverlay.classList.contains('active')) {
+      closeMenuFn();
+    } else {
+      openMenu();
+    }
+  };
+
+  hamburger.addEventListener('click', toggleMenu);
   if (closeMenu) closeMenu.addEventListener('click', closeMenuFn);
 
   mobileLinks.forEach(link => {

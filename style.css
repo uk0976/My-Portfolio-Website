@@ -143,6 +143,9 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 16px);
   color-scheme: var(--color-scheme);
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
 }
 
 body {
@@ -152,6 +155,9 @@ body {
   line-height: 1.65;
   font-size: 16px;
   overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  position: relative;
   transition: background-color var(--transition), color var(--transition);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -331,7 +337,7 @@ img, svg {
   left: 0;
   right: 0;
   height: var(--nav-h);
-  z-index: 100;
+  z-index: 1000;
   transition: background var(--transition), backdrop-filter var(--transition), border var(--transition), box-shadow var(--transition);
 }
 
@@ -463,7 +469,7 @@ img, svg {
   border: none;
   cursor: pointer;
   padding: 0.5rem;
-  z-index: 101;
+  z-index: 1001;
 }
 
 .hamburger span {
@@ -493,7 +499,7 @@ img, svg {
   background: rgba(9, 9, 9, 0.96);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  z-index: 99;
+  z-index: 999;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -533,14 +539,7 @@ img, svg {
 }
 
 .close-menu {
-  position: absolute;
-  top: 1.5rem;
-  right: 2rem;
-  background: none;
-  border: none;
-  font-size: 1.8rem;
-  color: var(--text-primary);
-  cursor: pointer;
+  display: none;
 }
 
 /* ── CINEMATIC HERO SECTION ── */
@@ -824,8 +823,8 @@ img, svg {
 /* ── EDITORIAL ABOUT SECTION ── */
 .about-dossier-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 3.5rem;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
   align-items: start;
 }
 
@@ -835,9 +834,49 @@ img, svg {
   gap: 1.5rem;
 }
 
-.about-narrative p {
-  font-size: 1.05rem;
+.about-story-card {
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.about-story-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+}
+
+.about-story-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: 0 16px 48px rgba(198, 40, 40, 0.18);
+}
+
+.about-story-card p {
+  font-size: 1.02rem;
   line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.about-story-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-lead {
+  font-size: 1.15rem !important;
+  line-height: 1.75 !important;
+  color: var(--text-primary) !important;
+  font-weight: 500;
 }
 
 .about-highlight-box {
@@ -845,7 +884,13 @@ img, svg {
   border-radius: var(--radius);
   background: linear-gradient(135deg, rgba(198, 40, 40, 0.08) 0%, rgba(24, 24, 24, 0.6) 100%);
   border: 1px solid var(--border-glow);
-  margin: 1rem 0;
+  margin: 1.5rem 0;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.about-highlight-box:hover {
+  border-color: rgba(198, 40, 40, 0.5);
+  transform: translateX(4px);
 }
 
 .about-highlight-box h4 {
@@ -858,13 +903,181 @@ img, svg {
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.6;
+  margin-bottom: 0 !important;
 }
 
-/* About Side Cards: Education & Philosophy */
+/* Badges Strip inside story card */
+.about-badges-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-badge-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(24, 24, 24, 0.7);
+  border: 1px solid var(--border-light);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.about-badge-item:hover {
+  border-color: var(--border-glow);
+  color: var(--white);
+  background: rgba(198, 40, 40, 0.12);
+  transform: translateY(-2px);
+}
+
+.about-badge-item svg {
+  color: var(--crimson);
+  flex-shrink: 0;
+}
+
+/* About Side Rail: Profile Card & Editorial Pillars */
 .about-side-rail {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+}
+
+.about-profile-card {
+  padding: 2.25rem 2rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #181818, #0e0e0e);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.about-profile-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(198, 40, 40, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.about-profile-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-glow);
+  box-shadow: 0 20px 50px rgba(198, 40, 40, 0.22);
+}
+
+.about-avatar-frame {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-avatar-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--crimson);
+  box-shadow: 0 0 24px rgba(198, 40, 40, 0.45);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s ease;
+}
+
+.about-profile-card:hover .about-avatar-img {
+  transform: scale(1.05);
+}
+
+.about-avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(198, 40, 40, 0.55);
+  animation: rotateRing 20s linear infinite;
+}
+
+@keyframes rotateRing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.about-profile-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.about-profile-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--crimson);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.about-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #22c55e;
+  margin-bottom: 1.15rem;
+}
+
+.about-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+  animation: pulseGreen 2s infinite ease-in-out;
+}
+
+.about-location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.about-profile-actions {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.about-profile-actions .btn {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
 }
 
 .editorial-card {
@@ -1055,7 +1268,7 @@ img, svg {
 /* ── TECHNICAL SKILLS MATRIX ── */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 1.75rem;
 }
 
@@ -1122,7 +1335,7 @@ img, svg {
 
 .build-grid, .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
   gap: 1rem;
 }
 
@@ -1155,7 +1368,7 @@ img, svg {
 /* ── FEATURED PROJECTS SHOWCASE ── */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 2rem;
 }
 
@@ -1356,7 +1569,7 @@ img, svg {
 /* ── CERTIFICATES & GALLERY ── */
 .cert-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 2rem;
 }
 
@@ -1589,7 +1802,7 @@ img, svg {
 /* ── ACHIEVEMENTS & AWARDS ── */
 .achieve-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 1.75rem;
 }
 
@@ -2131,34 +2344,245 @@ img, svg {
     order: -1;
   }
   .about-dossier-grid,
-  .contact-dossier-grid {
+  .contact-dossier-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    height: 68px;
+  }
   .navbar .nav-links {
     display: none;
   }
   .hamburger {
     display: block;
   }
+  .container {
+    padding: 0 1.25rem;
+  }
+  .nav-inner {
+    padding: 0 1.25rem;
+  }
   .section {
-    padding: 4.5rem 0;
+    padding: 4rem 0;
+  }
+  .hero {
+    padding: calc(68px + 2rem) 0 3.5rem 0;
+    min-height: auto;
   }
   .hero-headline {
-    font-size: 2.6rem;
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    line-height: 1.15;
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+  }
+  .hero-badges {
+    gap: 0.5rem;
+  }
+  .hero-badge-item {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.65rem;
   }
   .hero-stats-strip {
-    gap: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    text-align: center;
+  }
+  .hstat {
+    align-items: center;
+  }
+  .hstat-divider {
+    display: none;
+  }
+  .hstat-num {
+    font-size: 1.6rem;
+  }
+  .hstat-label {
+    font-size: 0.72rem;
+  }
+  .section-title {
+    font-size: clamp(1.85rem, 6vw, 2.4rem);
+  }
+  .section-sub {
+    font-size: 0.98rem;
+    margin-bottom: 2.25rem;
+  }
+  .skills-grid,
+  .projects-grid,
+  .cert-gallery-grid,
+  .cert-grid,
+  .achieve-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .skill-category,
+  .project-card,
+  .cert-card,
+  .achieve-card {
+    padding: 1.6rem 1.25rem;
+  }
+  .cert-filters,
+  .cert-filter-wrap {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.6rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    gap: 0.5rem;
+    scrollbar-width: none;
+  }
+  .cert-filters::-webkit-scrollbar,
+  .cert-filter-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .cert-filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.82rem;
+    padding: 0.55rem 1.15rem;
+  }
+  .contact-form input,
+  .contact-form textarea,
+  .form-input,
+  .form-textarea {
+    font-size: 16px !important;
+  }
+  .contact-dossier-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: 100%;
+  }
+  .contact-dossier-grid > *,
+  .contact-grid > *,
+  .contact-info-panel,
+  .contact-info,
+  .contact-form-wrap {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .contact-item {
+    padding: 1rem 1.15rem;
+    gap: 1rem;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .contact-item-value {
+    font-size: 0.9rem;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .contact-form-wrap {
+    padding: 1.5rem 1.25rem;
+  }
+  /* Resume Teaser Card */
+  .resume-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem 1.25rem;
+    gap: 1.5rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .resume-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    width: 100%;
+  }
+  .resume-right {
+    width: 100%;
+  }
+  .resume-right .btn {
+    width: 100%;
   }
   .footer-inner {
     flex-direction: column;
     text-align: center;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .nav-inner {
+    padding: 0 1rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .hero-stats-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .hstat-num {
+    font-size: 1.35rem;
+  }
+  .hstat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+  .build-grid, .tools-grid {
+    grid-template-columns: 1fr;
+  }
+  .intern-card {
+    flex-direction: column;
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  .intern-left {
+    flex-direction: row;
+    gap: 0.85rem;
+    align-items: center;
+  }
+  .intern-connector {
+    display: none;
   }
   .contact-form-wrap {
-    padding: 1.75rem;
+    padding: 1.25rem 1rem;
+  }
+  .modal-overlay {
+    padding: 1rem 0.5rem;
+  }
+  .modal-container {
+    padding: 1.5rem 1rem;
+  }
+  .cert-lightbox {
+    padding: 0.75rem;
+  }
+  .cert-lightbox-header,
+  .cert-lightbox-footer {
+    padding: 0.75rem 1rem;
+  }
+  .cert-lightbox-body {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-stats-strip {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .hero-headline {
+    font-size: 1.95rem;
   }
 }
 
@@ -2415,7 +2839,7 @@ img, svg {
 /* ── CERTIFICATION CARDS (ACHIEVEMENTS.HTML) ── */
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 1.75rem;
 }
 
@@ -2485,7 +2909,7 @@ img, svg {
 /* ── ACTIVITIES GRID (ACHIEVEMENTS.HTML) ── */
 .activities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
 }
 
