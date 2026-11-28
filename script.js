@@ -5,6 +5,7 @@
 
 /* ── DOM READY ── */
 document.addEventListener('DOMContentLoaded', () => {
+  initSitePreloader();
   initThemeToggle();
   initNavbar();
   initMobileMenu();
@@ -20,6 +21,28 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModal();
   initCertGallery();
 });
+
+/* ============================================================
+   CINEMATIC INTRO PRELOADER TRANSITION
+   ============================================================ */
+function initSitePreloader() {
+  const preloader = document.getElementById('site-preloader');
+  if (!preloader) return;
+
+  const hidePreloader = () => {
+    if (preloader.classList.contains('fade-out')) return;
+    preloader.classList.add('fade-out');
+    setTimeout(() => {
+      preloader.style.display = 'none';
+    }, 850);
+  };
+
+  // Tap anywhere to skip intro immediately
+  preloader.addEventListener('click', hidePreloader);
+
+  // Cinematic entrance plays for 1.6s before smooth fadeout
+  setTimeout(hidePreloader, 1600);
+}
 
 /* ============================================================
    THEME TOGGLE — OBSIDIAN DARK / PURE LIGHT MODE
