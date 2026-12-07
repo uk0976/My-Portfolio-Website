@@ -342,11 +342,16 @@ img, svg {
 }
 
 .navbar.scrolled {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(9, 9, 9, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .navbar.scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .nav-inner {
@@ -544,7 +549,7 @@ img, svg {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   transition: color var(--transition-fast);
 }
 
@@ -2470,10 +2475,7 @@ img, svg {
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .hero-visual-frame {
-    order: -1;
+    gap: 2.5rem;
   }
   .about-dossier-grid,
   .contact-dossier-grid,
@@ -2513,8 +2515,8 @@ img, svg {
   }
   .hero-stats-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 0.75rem;
     text-align: center;
   }
   .hstat {
@@ -2597,14 +2599,14 @@ img, svg {
     box-sizing: border-box;
   }
   .contact-item {
-    padding: 1rem 1.15rem;
-    gap: 1rem;
+    padding: 0.9rem 1rem;
+    gap: 0.85rem;
     max-width: 100%;
     box-sizing: border-box;
   }
   .contact-item-value {
-    font-size: 0.9rem;
-    word-break: break-all;
+    font-size: 0.85rem;
+    word-break: normal;
     overflow-wrap: anywhere;
   }
   .contact-form-wrap {
@@ -2631,10 +2633,20 @@ img, svg {
   .resume-right .btn {
     width: 100%;
   }
+  .footer {
+    padding-bottom: 4.5rem;
+  }
   .footer-inner {
     flex-direction: column;
     text-align: center;
     gap: 1.5rem;
+  }
+  .back-to-top {
+    width: 38px;
+    height: 38px;
+    bottom: 1rem;
+    right: 1rem;
+    font-size: 1rem;
   }
 }
 
@@ -2654,8 +2666,8 @@ img, svg {
     width: 100%;
   }
   .hero-stats-strip {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem 0.5rem;
   }
   .hstat-num {
     font-size: 1.35rem;
